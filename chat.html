@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense AI Bot</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #020617;
+            color: white;
+        }
+
+        /* 💰 BACKGROUND */
+        .rupee {
+            position: absolute;
+            font-size: 250px;
+            color: rgba(0,255,255,0.1);
+            text-shadow: 0 0 40px #00ffff;
+        }
+
+        /* 🧊 CARD */
+        .container {
+            width: 420px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(15px);
+            z-index: 1;
+        }
+
+        h2 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        /* 🔥 ICON GRID */
+        .icons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .icons div {
+            background: #020617;
+            padding: 12px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .icons div:hover {
+            background: #38bdf8;
+            color: black;
+        }
+
+        /* 💬 CHAT BOX */
+        .chat-box {
+            height: 150px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #020617;
+            border-radius: 10px;
+        }
+
+        .bot {
+            background: #334155;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* INPUT */
+        input {
+            width: 70%;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            background: #020617;
+            color: white;
+        }
+
+        button {
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            background: #38bdf8;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="rupee">₹</div>
+
+<div class="container">
+    <h2>💬 Expense Advisor</h2>
+
+    <!-- ICONS -->
+    <div class="icons">
+        <div onclick="setMsg('food')">🍔 Food</div>
+        <div onclick="setMsg('rent')">🏠 Rent</div>
+        <div onclick="setMsg('utilities')">💡 Utilities</div>
+        <div onclick="setMsg('investment')">📈 Investment</div>
+        <div onclick="setMsg('shopping')">🛍️ Shopping</div>
+        <div onclick="setMsg('health')">🏥 Health</div>
+        <div onclick="setMsg('salary')">💵 Salary</div>
+        <div onclick="setMsg('travel')">🚗 Travel</div>
+        <div onclick="setMsg('entertainment')">🎬 Entertainment</div>
+    </div>
+
+    <!-- CHAT OUTPUT -->
+    <div class="chat-box">
+        {% if reply %}
+            <div class="bot">🤖 {{ reply }}</div>
+        {% endif %}
+    </div>
+
+    <!-- FORM -->
+    <form method="POST">
+        <input name="msg" placeholder="Type (e.g. jan 2020)" required>
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+<script>
+function setMsg(text){
+    document.querySelector("input[name='msg']").value = text;
+}
+</script>
+
+</body>
+</html>
